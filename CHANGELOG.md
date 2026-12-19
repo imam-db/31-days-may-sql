@@ -4,16 +4,23 @@ Semua perubahan penting pada situs #31DaysMaySQL. Yang terbaru di atas.
 
 | Tanggal | Commit | Perubahan | ADR |
 | --- | --- | --- | --- |
-| 2026-12-19 | (commit ini) | Nama Worker di `wrangler.jsonc` disamakan dengan Worker pemilik domain (`31-days-may-sql`), supaya Workers Builds men-deploy lagi | [0001](docs/adr/0001-situs-statis-di-cloudflare-workers.md) |
+| 2026-12-19 | (commit ini) | Penyebab utama build tidak jalan dicatat: GitHub App Cloudflare tidak punya akses ke repo; akses diberikan, build otomatis dipulihkan | [0001](docs/adr/0001-situs-statis-di-cloudflare-workers.md) |
+| 2026-12-19 | [#2](https://github.com/imam-db/31-days-may-sql/pull/2) | Nama Worker di `wrangler.jsonc` disamakan dengan Worker pemilik domain (`31-days-may-sql`) | [0001](docs/adr/0001-situs-statis-di-cloudflare-workers.md) |
 | 2026-12-19 | [#1](https://github.com/imam-db/31-days-may-sql/pull/1) | Day 10 memakai hasil nyata Premier League 1992/93–2023/24, bukan liga rekaan; CSV di `public/data/` | [0003](docs/adr/0003-dataset-nyata-di-public-data.md) |
 | 2026-11-22 | (commit ini) | 31 hari divalidasi, diperbaiki, ditulis ulang dan diperkaya; tiap hari kini halaman web + PDF baru dari satu sumber Markdown | [0002](docs/adr/0002-markdown-sebagai-sumber-web-dan-pdf.md) |
 | 2026-11-21 | `8fd7fb4` | Situs pertama: halaman indeks 31 hari yang menautkan PDF asli, `wrangler.jsonc` | [0001](docs/adr/0001-situs-statis-di-cloudflare-workers.md) |
 
+## 2026-12-19 — Build otomatis dipulihkan
+
+### Diperbaiki
+- Workers Builds tidak pernah berjalan dari push: ketiga build Worker `31-days-may-sql` (2026-11-21) dimulai manual atau retry, dan commit di repo ini tidak pernah mendapat check "Workers Builds" dari GitHub App Cloudflare, sementara repo lain (mis. `vvizh`) mendapatkannya. Penyebabnya, GitHub App "Cloudflare Workers and Pages" tidak punya akses ke repo `31-days-may-sql`. Akses sudah diberikan di pengaturan GitHub; build manual dari `main` lewat API berhasil, dan commit ini adalah uji build dari push.
+- Bila situs tidak berubah setelah merge: cek dulu ada tidaknya check "Workers Builds" di commit tersebut di GitHub. Tidak ada check berarti push tidak sampai ke Cloudflare (akses GitHub App), bukan build yang gagal.
+
 ## 2026-12-19 — Nama Worker diperbaiki
 
 ### Diperbaiki
-- `wrangler.jsonc`: `name` diubah dari `31daymaysql` menjadi `31-days-may-sql`, nama Worker yang memegang domain `31daymaysql.vvizh.com`. Karena namanya berbeda, Workers Builds tidak men-deploy perubahan sejak 2026-11-21 (termasuk commit "trigger Cloudflare redeploy"). Day 10 (#1) sudah di-deploy manual ke Worker yang benar dengan `wrangler deploy --name 31-days-may-sql`.
-- `wrangler deploy` tanpa `--name` sempat membuat Worker baru `31daymaysql` (hanya di workers.dev, tanpa domain); perlu dihapus dari dashboard.
+- `wrangler.jsonc`: `name` diubah dari `31daymaysql` menjadi `31-days-may-sql`, nama Worker yang memegang domain `31daymaysql.vvizh.com`. Nama yang berbeda akan membuat build gagal begitu build berjalan; penyebab build tidak berjalan sama sekali ada di entri di atas. Day 10 (#1) di-deploy manual ke Worker yang benar dengan `wrangler deploy --name 31-days-may-sql`.
+- `wrangler deploy` tanpa `--name` sempat membuat Worker baru `31daymaysql` (hanya di workers.dev, tanpa domain); Worker itu sudah dihapus.
 
 ## 2026-12-19 — Day 10 dengan data Premier League nyata
 
