@@ -1,6 +1,6 @@
 // Cloudflare Workers Builds config. The site is static: the Worker only serves ./public.
 {
-  "name": "31daymaysql",
+  "name": "31-days-may-sql",  // must match the Worker that owns 31daymaysql.vvizh.com
   "compatibility_date": "2026-11-19",
   "assets": {
     "directory": "./public"

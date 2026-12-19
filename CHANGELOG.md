@@ -4,9 +4,16 @@ Semua perubahan penting pada situs #31DaysMaySQL. Yang terbaru di atas.
 
 | Tanggal | Commit | Perubahan | ADR |
 | --- | --- | --- | --- |
-| 2026-12-19 | (commit ini) | Day 10 memakai hasil nyata Premier League 1992/93–2023/24, bukan liga rekaan; CSV di `public/data/` | [0003](docs/adr/0003-dataset-nyata-di-public-data.md) |
+| 2026-12-19 | (commit ini) | Nama Worker di `wrangler.jsonc` disamakan dengan Worker pemilik domain (`31-days-may-sql`), supaya Workers Builds men-deploy lagi | [0001](docs/adr/0001-situs-statis-di-cloudflare-workers.md) |
+| 2026-12-19 | [#1](https://github.com/imam-db/31-days-may-sql/pull/1) | Day 10 memakai hasil nyata Premier League 1992/93–2023/24, bukan liga rekaan; CSV di `public/data/` | [0003](docs/adr/0003-dataset-nyata-di-public-data.md) |
 | 2026-11-22 | (commit ini) | 31 hari divalidasi, diperbaiki, ditulis ulang dan diperkaya; tiap hari kini halaman web + PDF baru dari satu sumber Markdown | [0002](docs/adr/0002-markdown-sebagai-sumber-web-dan-pdf.md) |
 | 2026-11-21 | `8fd7fb4` | Situs pertama: halaman indeks 31 hari yang menautkan PDF asli, `wrangler.jsonc` | [0001](docs/adr/0001-situs-statis-di-cloudflare-workers.md) |
+
+## 2026-12-19 — Nama Worker diperbaiki
+
+### Diperbaiki
+- `wrangler.jsonc`: `name` diubah dari `31daymaysql` menjadi `31-days-may-sql`, nama Worker yang memegang domain `31daymaysql.vvizh.com`. Karena namanya berbeda, Workers Builds tidak men-deploy perubahan sejak 2026-11-21 (termasuk commit "trigger Cloudflare redeploy"). Day 10 (#1) sudah di-deploy manual ke Worker yang benar dengan `wrangler deploy --name 31-days-may-sql`.
+- `wrangler deploy` tanpa `--name` sempat membuat Worker baru `31daymaysql` (hanya di workers.dev, tanpa domain); perlu dihapus dari dashboard.
 
 ## 2026-12-19 — Day 10 dengan data Premier League nyata
 
