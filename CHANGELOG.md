@@ -4,8 +4,23 @@ Semua perubahan penting pada situs #31DaysMaySQL. Yang terbaru di atas.
 
 | Tanggal | Commit | Perubahan | ADR |
 | --- | --- | --- | --- |
+| 2026-12-19 | (commit ini) | Day 10 memakai hasil nyata Premier League 1992/93–2023/24, bukan liga rekaan; CSV di `public/data/` | [0003](docs/adr/0003-dataset-nyata-di-public-data.md) |
 | 2026-11-22 | (commit ini) | 31 hari divalidasi, diperbaiki, ditulis ulang dan diperkaya; tiap hari kini halaman web + PDF baru dari satu sumber Markdown | [0002](docs/adr/0002-markdown-sebagai-sumber-web-dan-pdf.md) |
 | 2026-11-21 | `8fd7fb4` | Situs pertama: halaman indeks 31 hari yang menautkan PDF asli, `wrangler.jsonc` | [0001](docs/adr/0001-situs-statis-di-cloudflare-workers.md) |
+
+## 2026-12-19 — Day 10 dengan data Premier League nyata
+
+### Ditambah
+- `public/data/premier-league-results-1992-2024.csv`: 12.406 laga Premier League 1992/93–2023/24, file yang sama dengan tutorial Medium; diunduh dari situs dan GitHub.
+- Day 10: pemuatan CSV (`\copy` ke tabel staging, tanggal teks diubah ke `DATE`), cek urutan gameweek vs tanggal, cek jumlah laga dan jumlah klub per musim, tabel `point_deductions` (Everton −8, Forest −4 di 2023/24).
+- ADR 0003.
+
+### Diubah
+- Day 10 ditulis ulang di atas data nyata: semua contoh memakai klasemen 2023/24 (seri di pekan pembuka untuk `RANK()` vs `ROW_NUMBER()`, Arsenal 5-0 Chelsea untuk laga yang dijadwal ulang, klasemen 14 April 2024 untuk games in hand). Halaman web dan PDF dibuat ulang.
+- `tools/check_sql.py`: psql dijalankan dari `public/data/` supaya `\copy` di artikel menemukan file.
+
+### Diketahui
+- Musim 2012/13 di CSV berisi 20 laga ganda (gameweek 31–33) dan kehilangan 20 laga, akibat satu halaman hasil terunduh dua kali saat scraping. File tidak diubah; Day 10 menunjukkan cara mendeteksinya.
 
 ## 2026-11-22 — Isi divalidasi dan ditulis ulang, halaman web per hari
 

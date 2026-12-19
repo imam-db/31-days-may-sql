@@ -8,6 +8,7 @@ Conventions in content/dayNN.md:
                  must give this same output)
 
 All statements run in one psql session, so SET, setseed() and transactions carry over.
+psql runs in public/data, so `\\copy t FROM 'file.csv' ...;` loads a dataset published there.
 Needs a PostgreSQL server: set PGHOST/PGPORT/PGUSER (default 127.0.0.1:54331, user sqlcheck).
 Usage: python tools/check_sql.py <day-number> [--show]
 """
@@ -18,6 +19,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+DATA = ROOT / "public" / "data"  # datasets an article loads with \copy (also served for download)
 PSQL = os.environ.get("PSQL", r"C:\Program Files\PostgreSQL\18\bin\psql.exe")
 CONN = ["-h", os.environ.get("PGHOST", "127.0.0.1"), "-p", os.environ.get("PGPORT", "54331"),
         "-U", os.environ.get("PGUSER", "sqlcheck")]
@@ -63,8 +65,9 @@ def run_all(db, statements):
         script += [f"\\echo @@BEGIN {i}@@", stmt,
                    "\\if :ERROR", "\\echo @@ERROR@@ :LAST_ERROR_MESSAGE", "\\endif",
                    f"\\echo @@END {i}@@"]
+    # cwd = public/data, so an article's \copy ... FROM 'file.csv' reads the same file readers download
     r = subprocess.run([PSQL, *CONN, "-d", db, "-X", "-q", "-v", "ON_ERROR_STOP=0", "-P", "pager=off"],
-                       input="\n".join(script).encode("utf-8"), capture_output=True)
+                       input="\n".join(script).encode("utf-8"), capture_output=True, cwd=DATA)
     out = r.stdout.decode("utf-8").replace("\r\n", "\n")
     results = []
     for i in range(len(statements)):
