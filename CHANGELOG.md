@@ -4,11 +4,17 @@ Semua perubahan penting pada situs #31DaysMaySQL. Yang terbaru di atas.
 
 | Tanggal | Commit | Perubahan | ADR |
 | --- | --- | --- | --- |
+| 2026-12-31 | (commit ini) | Gambar pratinjau tautan di halaman indeks dan ke-31 halaman hari | — |
 | 2026-12-19 | (commit ini) | Penyebab utama build tidak jalan dicatat: GitHub App Cloudflare tidak punya akses ke repo; akses diberikan, build otomatis dipulihkan | [0001](docs/adr/0001-situs-statis-di-cloudflare-workers.md) |
 | 2026-12-19 | [#2](https://github.com/imam-db/31-days-may-sql/pull/2) | Nama Worker di `wrangler.jsonc` disamakan dengan Worker pemilik domain (`31-days-may-sql`) | [0001](docs/adr/0001-situs-statis-di-cloudflare-workers.md) |
 | 2026-12-19 | [#1](https://github.com/imam-db/31-days-may-sql/pull/1) | Day 10 memakai hasil nyata Premier League 1992/93–2023/24, bukan liga rekaan; CSV di `public/data/` | [0003](docs/adr/0003-dataset-nyata-di-public-data.md) |
 | 2026-11-22 | (commit ini) | 31 hari divalidasi, diperbaiki, ditulis ulang dan diperkaya; tiap hari kini halaman web + PDF baru dari satu sumber Markdown | [0002](docs/adr/0002-markdown-sebagai-sumber-web-dan-pdf.md) |
 | 2026-11-21 | `8fd7fb4` | Situs pertama: halaman indeks 31 hari yang menautkan PDF asli, `wrangler.jsonc` | [0001](docs/adr/0001-situs-statis-di-cloudflare-workers.md) |
+
+## 2026-12-31 — Pratinjau tautan
+
+### Ditambah
+- `public/preview.png` (1200 × 630): judul seri dan contoh dari Day 1. Meta `og:url`, `og:image`, dan `twitter:card` di `public/index.html` dan `tools/day-template.html`; baris yang sama disisipkan ke 31 halaman hari tanpa membangun ulang. Isi artikel dan PDF tidak berubah.
 
 ## 2026-12-19 — Build otomatis dipulihkan
 
